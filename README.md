@@ -17,8 +17,8 @@
 
 ## 🧭 正在折腾
 
-<表格>
-  <行>
+<table>
+  <tr>
     <td width="50%" valign="top">
       <h3>🗣️ AngeVoice</h3>
       <p>
@@ -27,7 +27,7 @@
       <p>
         <sub>当前重点：中文文本前端、词典、多音字处理、批量合成，以及更稳定的 NAS / 小主机本地部署体验。</sub>
       </p>
-    </单元格>
+    </td>
     <td width="50%" valign="top">
       <h3>🧩 AI 工具链与自托管</h3>
       <p>
@@ -36,26 +36,26 @@
       <p>
         <sub>关注点：稳定性、低成本、可维护配置、故障恢复，以及踩坑后能留下复用经验。</sub>
       </p>
-    </单元格>
+    </td>
   </tr>
 </table>
 
 ## 🧱 常用技术
 
-<表格>
-  <行>
+<table>
+  <tr>
     <td valign="top" width="33%">
       <strong>Backend</strong><br><br>
       <code>Python</code> <code>FastAPI</code><br>
       <code>SQLite</code> <code>PostgreSQL</code><br>
       <code>OpenAI-compatible API</code>
-    </单元格>
+    </td>
     <td valign="top" width="33%">
       <strong>Infra</strong><br><br>
       <code>Docker</code> <code>Linux</code><br>
       <code>Nginx</code> <code>NAS</code><br>
       <code>Self-hosted</code>
-    </单元格>
+    </td>
     <td valign="top" width="33%">
       <strong>AI / Product</strong><br><br>
       <code>TTS</code> <code>WebSocket</code><br>
@@ -69,7 +69,7 @@
 
 <table>
   <tr>
-    <td valign="top">
+    <td width="50%" valign="top">
       <h3>
         <a href="https://github.com/angevox/AngeVoice">AngeVoice</a>
         <sub>主项目</sub>
@@ -86,6 +86,23 @@
       </p>
       <p>
         <sub>方向：流式合成 · API 兼容 · 轻量部署 · 可扩展词典 · 批量合成</sub>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>
+        <a href="https://github.com/angevox/AngeMedia-Gateway">AngeMedia Gateway</a>
+      </h3>
+      <p>
+        图片 / 视频生成聚合网关，把不同 Provider 的生成能力和参数统一到一个入口，减少重复配置和散落的调用脚本。
+      </p>
+      <p>
+        <code>Image / Video Gen</code>
+        <code>OpenAI-compatible API</code>
+        <code>Web Studio</code>
+        <code>Docker</code>
+      </p>
+      <p>
+        <sub>方向：Provider 统一 · 能力驱动 UI · 资产管理 · Agent 接入</sub>
       </p>
     </td>
   </tr>
@@ -106,6 +123,13 @@
 </p>
 
 ---
+
+<div align="center">
+
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=angevox&show_icons=true&hide_border=true&bg_color=24292f&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9" alt="安歌's GitHub stats" />
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=angevox&layout=compact&hide_border=true&bg_color=24292f&title_color=58a6ff&text_color=c9d1d9" alt="Top Languages" />
+
+</div>
 
 <details>
   <summary>📈 GitHub Activity</summary>
