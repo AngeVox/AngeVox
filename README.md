@@ -6,7 +6,7 @@
 
 <p>
   <a href="https://github.com/angevox/AngeVoice"><img src="https://img.shields.io/badge/AngeVoice-轻量中文%20TTS-0969da?style=flat-square&labelColor=24292f" alt="AngeVoice" /></a>
-  <a href="https://www.777196.xyz"><img src="https://img.shields.io/badge/文章记录-AI%20%2F%20自托管%20%2F%20踩坑笔记-6e7781?style=flat-square&labelColor=24292f" alt="文章记录" /></a>
+  <a href="https://blog.angehub.com"><img src="https://img.shields.io/badge/文章记录-AI%20%2F%20自托管%20%2F%20踩坑笔记-6e7781?style=flat-square&labelColor=24292f" alt="文章记录" /></a>
 </p>
 
 <sub>本地优先的人工智能·自托管服务·家庭实验室硬件·来自现场的笔记</sub>
@@ -111,15 +111,15 @@
 ## ✍️ 最近写的
 
 <!-- BLOG-POST-LIST:START -->
-- [Agent 用着用着就“流口水”了？聊聊配置管理、记忆瘦身和 AGENTS.md](https://www.777196.xyz/posts/agent-stability-guide-20260619) · 2026-06-18
-- [给 AI Agent 接上文生图：本地 OpenAI-compatible 图片网关 + 自动选模型 + 提示词增强](https://www.777196.xyz/posts/ai-agent-image-proxy-gateway-prompt-routing) · 2026-06-02
-- [AngeVoice：一个支持三种引擎的自托管 TTS 平台](https://www.777196.xyz/posts/5461hhbf) · 2026-05-25
-- [Embedding 模型是什么：以 Qwen3-Embedding 与 pgvector 为例](https://www.777196.xyz/posts/embedding-models-deep-dive-20260523) · 2026-05-23
-- [Docker 容器健康检查：识别服务异常与配合恢复策略](https://www.777196.xyz/posts/docker-healthcheck-practice-20260522) · 2026-05-22
+- [Agent 用着用着就“流口水”了？聊聊配置管理、记忆瘦身和 AGENTS.md](https://blog.angehub.com/posts/agent-stability-guide-20260619) · 2026-06-18
+- [给 AI Agent 接上文生图：本地 OpenAI-compatible 图片网关 + 自动选模型 + 提示词增强](https://blog.angehub.com/posts/ai-agent-image-proxy-gateway-prompt-routing) · 2026-06-02
+- [AngeVoice：一个支持三种引擎的自托管 TTS 平台](https://blog.angehub.com/posts/5461hhbf) · 2026-05-25
+- [Embedding 模型是什么：以 Qwen3-Embedding 与 pgvector 为例](https://blog.angehub.com/posts/embedding-models-deep-dive-20260523) · 2026-05-23
+- [Docker 容器健康检查：识别服务异常与配合恢复策略](https://blog.angehub.com/posts/docker-healthcheck-practice-20260522) · 2026-05-22
 <!-- BLOG-POST-LIST:END -->
 
 <p>
-  <a href="https://www.777196.xyz">查看更多记录 →</a>
+  <a href="https://blog.angehub.com">查看更多记录 →</a>
 </p>
 
 ---
