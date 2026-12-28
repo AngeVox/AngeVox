@@ -11,6 +11,8 @@ permissions:
 jobs:
   update-readme:
     runs-on: ubuntu-latest
+    env:
+      BLOG_HOME_URL: https://blog.angehub.com
     steps:
       - uses: actions/checkout@v4
 
@@ -26,7 +28,7 @@ jobs:
           ARTICLES=$(curl -s --retry 3 --retry-delay 2 --retry-connrefused --retry-all-errors \
             --max-time 15 \
             -A "github-actions-bot/1.0" \
-            "https://www.777196.xyz/api/v1/articles?page=1&page_size=5&is_publish=true")
+            "${BLOG_HOME_URL}/api/v1/articles?page=1&page_size=5&is_publish=true")
 
           if [ -z "$ARTICLES" ]; then
             echo "API returned empty response, skipping update"
@@ -36,7 +38,7 @@ jobs:
 
           # Validate JSON before processing
           if ! echo "$ARTICLES" | python3 -c "import json,sys; json.load(sys.stdin)" 2>/dev/null; then
-            echo "API returned non-JSON response (first 200 chars): ${ARTICLES:0:200}"
+            echo "API returned non-JSON response, skipping update"
             echo "skip=true" >> $GITHUB_OUTPUT
             exit 0
           fi
@@ -56,15 +58,27 @@ jobs:
 
           # Build the blog list markdown
           BLOG_LIST=$(echo "$ARTICLES" | python3 -c "
-          import json, sys
+          import json, os, sys
+          from urllib.parse import urljoin, urlsplit, urlunsplit
+          home = urlsplit(os.environ['BLOG_HOME_URL'])
+          def article_link(raw):
+              if not raw:
+                  return ''
+              try:
+                  u = urlsplit(urljoin(home.geturl() + '/', raw))
+                  if u.scheme not in ('http', 'https') or u.netloc.lower() not in (home.netloc, '777196.xyz', 'www.777196.xyz'):
+                      return ''
+                  return urlunsplit((home.scheme, home.netloc, u.path, u.query, u.fragment))
+              except ValueError:
+                  return ''
           data = json.load(sys.stdin)
           articles = data.get('data', {}).get('list', [])
           for a in articles[:5]:
               title = a.get('title', 'Untitled')
-              url = a.get('url', '')
+              url = article_link(a.get('url', ''))
               date = a.get('publish_time', '')[:10]
               if url:
-                  print(f'- [{title}](https://www.777196.xyz{url}) · {date}')
+                  print(f'- [{title}]({url}) · {date}')
               else:
                   print(f'- {title} · {date}')
           ")
