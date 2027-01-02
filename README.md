@@ -111,11 +111,11 @@
 ## ✍️ 最近写的
 
 <!-- BLOG-POST-LIST:START -->
+- [2026，折腾了一年](https://blog.angehub.com/posts/2026-year-in-review) · 2027-01-01
 - [Agent 用着用着就“流口水”了？聊聊配置管理、记忆瘦身和 AGENTS.md](https://blog.angehub.com/posts/agent-stability-guide-20260619) · 2026-06-18
 - [给 AI Agent 接上文生图：本地 OpenAI-compatible 图片网关 + 自动选模型 + 提示词增强](https://blog.angehub.com/posts/ai-agent-image-proxy-gateway-prompt-routing) · 2026-06-02
 - [AngeVoice：一个支持三种引擎的自托管 TTS 平台](https://blog.angehub.com/posts/5461hhbf) · 2026-05-25
 - [Embedding 模型是什么：以 Qwen3-Embedding 与 pgvector 为例](https://blog.angehub.com/posts/embedding-models-deep-dive-20260523) · 2026-05-23
-- [Docker 容器健康检查：识别服务异常与配合恢复策略](https://blog.angehub.com/posts/docker-healthcheck-practice-20260522) · 2026-05-22
 <!-- BLOG-POST-LIST:END -->
 
 <p>
