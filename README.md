@@ -20,7 +20,7 @@
   </picture>
 </p>
 
-### `01` &nbsp;正在维护 · Projects
+### `01` &nbsp;正在维护
 
 <p align="center">
   <a href="https://github.com/AngeVox/AngeVoice"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-angevoice-night.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/card-angevoice-day.webp"><img src="./assets/card-angevoice-night.webp" alt="AngeVoice — 自托管中文语音合成" width="48.5%"></picture></a>&nbsp;&nbsp;<a href="https://github.com/AngeVox/AngeMedia-gateway"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-angemedia-night.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/card-angemedia-day.webp"><img src="./assets/card-angemedia-night.webp" alt="AngeMedia — 私人画图与视频工作台" width="48.5%"></picture></a>
@@ -38,7 +38,7 @@
 
 <br>
 
-### `02` &nbsp;工作台 · Workbench
+### `02` &nbsp;常用工具
 
 > 不追求堆砌功能，更在意边界情况、资源占用和升级恢复。在 NAS、小主机和日常工作流里长期跑得住，才算真正做完。
 
@@ -46,7 +46,7 @@
 
 <br>
 
-### `03` &nbsp;随手记 · Field Notes
+### `03` &nbsp;随手记
 
 <!-- BLOG-POST-LIST:START -->
 - [2026，折腾了一年](https://blog.angehub.com/posts/2026-year-in-review) · 2027-01-01
