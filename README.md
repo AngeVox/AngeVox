@@ -1,114 +1,52 @@
-<div align="center">
-
-# 安歌 · Ange
-
-把本地 AI 工具、自托管服务和家用硬件，慢慢拧成能长期运行、方便维护、真正派得上用场的小系统。
-
-<p>
-  <a href="https://github.com/angevox/AngeVoice"><img src="https://img.shields.io/badge/AngeVoice-轻量中文%20TTS-0969da?style=flat-square&labelColor=24292f" alt="AngeVoice" /></a>
-  <a href="https://blog.angehub.com"><img src="https://img.shields.io/badge/文章记录-AI%20%2F%20自托管%20%2F%20踩坑笔记-6e7781?style=flat-square&labelColor=24292f" alt="文章记录" /></a>
+<p align="center">
+  <a href="https://angehub.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-night.webp">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/hero-day.webp">
+      <img src="./assets/hero-night.webp" alt="安歌的工作台 · AngeVox" width="100%">
+    </picture>
+  </a>
 </p>
 
-<sub>本地优先的人工智能·自托管服务·家庭实验室硬件·来自现场的笔记</sub>
+<p align="center">
+  <a href="https://angehub.com"><strong>AngeHub</strong></a> &nbsp;·&nbsp; <a href="https://angehub.com/docs/">使用文档</a> &nbsp;·&nbsp; <a href="https://blog.angehub.com">随手记</a> &nbsp;·&nbsp; <a href="https://www.bilibili.com/video/BV1S3LX6zEDm/">B 站演示</a> &nbsp;·&nbsp; <a href="https://blog.angehub.com/rss.xml">RSS</a>
+</p>
 
-</div>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/divider-day.svg">
+    <img src="./assets/divider-night.svg" alt="" width="100%">
+  </picture>
+</p>
 
----
+### `01` &nbsp;正在维护 · Projects
 
-## 🧭 正在折腾
+<p align="center">
+  <a href="https://github.com/AngeVox/AngeVoice"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-angevoice-night.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/card-angevoice-day.webp"><img src="./assets/card-angevoice-night.webp" alt="AngeVoice — 自托管中文语音合成" width="48.5%"></picture></a>&nbsp;&nbsp;<a href="https://github.com/AngeVox/AngeMedia-gateway"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-angemedia-night.webp"><source media="(prefers-color-scheme: light)" srcset="./assets/card-angemedia-day.webp"><img src="./assets/card-angemedia-night.webp" alt="AngeMedia — 私人画图与视频工作台" width="48.5%"></picture></a>
+</p>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>🗣️ AngeVoice</h3>
-      <p>
-        轻量中文 TTS 服务，兼容 OpenAI Audio API，支持 WebSocket 流式合成和 Docker 部署。
-      </p>
-      <p>
-        <sub>当前重点：中文文本前端、词典、多音字处理、批量合成，以及更稳定的 NAS / 小主机本地部署体验。</sub>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🧩 AI 工具链与自托管</h3>
-      <p>
-        把 Agent、图片网关、NAS 服务、本地模型和日常工作流接到一起，减少重复配置和无效折腾。
-      </p>
-      <p>
-        <sub>关注点：稳定性、低成本、可维护配置、故障恢复，以及踩坑后能留下复用经验。</sub>
-      </p>
-    </td>
-  </tr>
-</table>
+- **[AngeVoice](https://github.com/AngeVox/AngeVoice)** — 面向电脑与 NAS 的自托管中文 TTS 服务。集成 Kokoro、MOSS-TTS-Nano、ZipVoice、CosyVoice 3 与 Ming-Omni，支持音色克隆、多音字标注、WebSocket 流式输出，可接入阅读器、小智与 AI Agent。
+  <br><sub>[源码](https://github.com/AngeVox/AngeVoice) · [项目页](https://angehub.com/voice/) · [使用文档](https://angehub.com/docs/voice/) · [发行版](https://github.com/AngeVox/AngeVoice/releases) · Docker / PyPI / fnOS</sub>
 
-## 🧱 常用技术
+- **[AngeMedia Gateway](https://github.com/AngeVox/AngeMedia-gateway)** — 把常用画图、改图与视频渠道聚合成私人网页工作台，提供 OpenAI 兼容接口与提示词小助手。生成交由上游渠道，NAS 免 GPU 即可运行，任务与成品留在本地。
+  <br><sub>[源码](https://github.com/AngeVox/AngeMedia-gateway) · [项目页](https://angehub.com/media/) · [使用文档](https://angehub.com/docs/media/) · [发行版](https://github.com/AngeVox/AngeMedia-gateway/releases) · Docker / fnOS</sub>
 
-<table>
-  <tr>
-    <td valign="top" width="33%">
-      <strong>Backend</strong><br><br>
-      <code>Python</code> <code>FastAPI</code><br>
-      <code>SQLite</code> <code>PostgreSQL</code><br>
-      <code>OpenAI-compatible API</code>
-    </td>
-    <td valign="top" width="33%">
-      <strong>Infra</strong><br><br>
-      <code>Docker</code> <code>Linux</code><br>
-      <code>Nginx</code> <code>NAS</code><br>
-      <code>Self-hosted</code>
-    </td>
-    <td valign="top" width="33%">
-      <strong>AI / Product</strong><br><br>
-      <code>TTS</code> <code>WebSocket</code><br>
-      <code>Agent Workflow</code><br>
-      <code>Local Model</code>
-    </td>
-  </tr>
-</table>
+- **[AngeVoice-Skill](https://github.com/AngeVox/AngeVoice-Skill)** — 给 AI Agent 用的轻量语音调用 Skill，直接连接已有 AngeVoice 服务，不侵入宿主部署。
 
-## 🔧 代表项目
+- **[AngeHub](https://angehub.com)** — 统一整理项目入口、互动工作室、部署文档与踩坑记录的小站。
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>
-        <a href="https://github.com/angevox/AngeVoice">AngeVoice</a>
-        <sub>主项目</sub>
-      </h3>
-      <p>
-        一个面向本地部署的轻量 TTS 服务。目标不是堆功能，而是让中文语音合成在 NAS、小主机和家庭服务器上也能稳定可用、方便接入、长期维护。
-      </p>
-      <p>
-        <code>Chinese TTS</code>
-        <code>OpenAI API</code>
-        <code>WebSocket</code>
-        <code>Docker</code>
-        <code>Self-hosted</code>
-      </p>
-      <p>
-        <sub>方向：流式合成 · API 兼容 · 轻量部署 · 可扩展词典 · 批量合成</sub>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>
-        <a href="https://github.com/angevox/AngeMedia-Gateway">AngeMedia Gateway</a>
-      </h3>
-      <p>
-        图片 / 视频生成聚合网关，把不同 Provider 的生成能力和参数统一到一个入口，减少重复配置和散落的调用脚本。
-      </p>
-      <p>
-        <code>Image / Video Gen</code>
-        <code>OpenAI-compatible API</code>
-        <code>Web Studio</code>
-        <code>Docker</code>
-      </p>
-      <p>
-        <sub>方向：Provider 统一 · 能力驱动 UI · 资产管理 · Agent 接入</sub>
-      </p>
-    </td>
-  </tr>
-</table>
+<br>
 
-## ✍️ 最近写的
+### `02` &nbsp;工作台 · Workbench
+
+> 不追求堆砌功能，更在意边界情况、资源占用和升级恢复。在 NAS、小主机和日常工作流里长期跑得住，才算真正做完。
+
+后端和接口日常用 `Python`、`FastAPI`、`WebSocket`，存储偏爱 `SQLite` 和 `PostgreSQL`；部署围绕 `Docker Compose`、`fnOS / FPK`、`Linux`、`Nginx` 和家用 NAS 展开。近期主要在做中文 TTS、音色克隆、多渠道媒体聚合，以及把本地工具顺手接进 AI Agent 工作流。
+
+<br>
+
+### `03` &nbsp;随手记 · Field Notes
 
 <!-- BLOG-POST-LIST:START -->
 - [2026，折腾了一年](https://blog.angehub.com/posts/2026-year-in-review) · 2027-01-01
@@ -118,30 +56,16 @@
 - [Embedding 模型是什么：以 Qwen3-Embedding 与 pgvector 为例](https://blog.angehub.com/posts/embedding-models-deep-dive-20260523) · 2026-05-23
 <!-- BLOG-POST-LIST:END -->
 
-<p>
-  <a href="https://blog.angehub.com">查看更多记录 →</a>
+<sub>查看更多部署笔记与踩坑记录 → <a href="https://blog.angehub.com">blog.angehub.com</a></sub>
+
+<br>
+
+<p align="center">
+  <a href="https://angehub.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-night.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/footer-day.svg">
+      <img src="./assets/footer-night.svg" alt="Ange · Local AI Projects" width="100%">
+    </picture>
+  </a>
 </p>
-
----
-
-<div align="center">
-
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=angevox&show_icons=true&hide_border=true&bg_color=24292f&title_color=58a6ff&icon_color=58a6ff&text_color=c9d1d9" alt="安歌's GitHub stats" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=angevox&layout=compact&hide_border=true&bg_color=24292f&title_color=58a6ff&text_color=c9d1d9" alt="Top Languages" />
-
-</div>
-
-<details>
-  <summary>📈 GitHub Activity</summary>
-
-  <br>
-
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=angevox&theme=github-compact&hide_border=true&area=true" alt="angevox's GitHub activity graph" />
-
-</details>
-
-<div align="center">
-
-![Profile Views](https://komarev.com/ghpvc/?username=angevox&color=6e7781&style=flat-square&label=Profile+Views)
-
-</div>

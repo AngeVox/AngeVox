@@ -19,94 +19,120 @@ jobs:
       - name: Fetch latest blog posts
         id: fetch
         run: |
-          # Fetch latest 5 published articles from blog API
-          # --retry: 3 attempts with exponential backoff
-          # --retry-connrefused: retry on connection refused
-          # --retry-all-errors: retry on HTTP 5xx and other transient errors
-          # -A: User-Agent to avoid Cloudflare empty-UA blocking
-          # --max-time: 15s timeout per attempt
-          ARTICLES=$(curl -s --retry 3 --retry-delay 2 --retry-connrefused --retry-all-errors \
-            --max-time 15 \
-            -A "github-actions-bot/1.0" \
-            "${BLOG_HOME_URL}/api/v1/articles?page=1&page_size=5&is_publish=true")
-
-          if [ -z "$ARTICLES" ]; then
-            echo "API returned empty response, skipping update"
-            echo "skip=true" >> $GITHUB_OUTPUT
-            exit 0
-          fi
-
-          # Validate JSON before processing
-          if ! echo "$ARTICLES" | python3 -c "import json,sys; json.load(sys.stdin)" 2>/dev/null; then
-            echo "API returned non-JSON response, skipping update"
-            echo "skip=true" >> $GITHUB_OUTPUT
-            exit 0
-          fi
-
-          # Check for error response
-          if echo "$ARTICLES" | python3 -c "
-          import json, sys
-          data = json.load(sys.stdin)
-          sys.exit(0 if data.get('code', -1) == 0 else 1)
-          " 2>/dev/null; then
-            : # API returned success
-          else
-            echo "API returned error response, skipping"
-            echo "skip=true" >> $GITHUB_OUTPUT
-            exit 0
-          fi
-
-          # Build the blog list markdown
-          BLOG_LIST=$(echo "$ARTICLES" | python3 -c "
-          import json, os, sys
+          python3 << 'PYEOF'
+          import json
+          import os
+          import urllib.request
+          import xml.etree.ElementTree as ET
+          from datetime import datetime, timezone
+          from email.utils import parsedate_to_datetime
           from urllib.parse import urljoin, urlsplit, urlunsplit
-          home = urlsplit(os.environ['BLOG_HOME_URL'])
-          def article_link(raw):
+
+          home_url = os.environ["BLOG_HOME_URL"].rstrip("/")
+          home = urlsplit(home_url)
+          allowed_hosts = {home.netloc.lower(), "777196.xyz", "www.777196.xyz"}
+          headers = {"User-Agent": "AngeHub-Profile-Sync/1.0"}
+
+          def normalize_link(raw: str) -> str:
               if not raw:
-                  return ''
+                  return ""
               try:
-                  u = urlsplit(urljoin(home.geturl() + '/', raw))
-                  if u.scheme not in ('http', 'https') or u.netloc.lower() not in (home.netloc, '777196.xyz', 'www.777196.xyz'):
-                      return ''
+                  u = urlsplit(urljoin(home_url + "/", raw.strip()))
+                  if u.scheme not in ("http", "https") or u.netloc.lower() not in allowed_hosts:
+                      return ""
                   return urlunsplit((home.scheme, home.netloc, u.path, u.query, u.fragment))
               except ValueError:
-                  return ''
-          data = json.load(sys.stdin)
-          articles = data.get('data', {}).get('list', [])
-          for a in articles[:5]:
-              title = a.get('title', 'Untitled')
-              url = article_link(a.get('url', ''))
-              date = a.get('publish_time', '')[:10]
-              if url:
-                  print(f'- [{title}]({url}) · {date}')
-              else:
-                  print(f'- {title} · {date}')
-          ")
+                  return ""
 
-          if [ -n "$BLOG_LIST" ]; then
-            # Write to output file
-            echo "$BLOG_LIST" > /tmp/blog_list.md
-            echo "skip=false" >> $GITHUB_OUTPUT
-          else
-            echo "No articles found, skipping"
-            echo "skip=true" >> $GITHUB_OUTPUT
-          fi
+          def fetch_text(url: str) -> str:
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  return resp.read().decode("utf-8", errors="replace")
+
+          def from_rss() -> list[tuple[float, str, str, str]]:
+              xml_text = fetch_text(f"{home_url}/rss.xml")
+              root = ET.fromstring(xml_text)
+              posts = []
+              for item in root.findall("./channel/item"):
+                  title = (item.findtext("title") or "").strip()
+                  link = normalize_link(item.findtext("link") or "")
+                  pub_raw = (item.findtext("pubDate") or "").strip()
+                  ts = 0.0
+                  date_str = ""
+                  if pub_raw:
+                      try:
+                          dt = parsedate_to_datetime(pub_raw)
+                          if dt.tzinfo is None:
+                              dt = dt.replace(tzinfo=timezone.utc)
+                          dt_utc = dt.astimezone(timezone.utc)
+                          ts = dt_utc.timestamp()
+                          date_str = dt_utc.strftime("%Y-%m-%d")
+                      except Exception:
+                          date_str = pub_raw[:10]
+                  if title:
+                      posts.append((ts, title, link, date_str))
+              posts.sort(key=lambda x: x[0], reverse=True)
+              return posts[:5]
+
+          def from_api() -> list[tuple[float, str, str, str]]:
+              raw = fetch_text(f"{home_url}/api/v1/articles?page=1&page_size=5&is_publish=true")
+              data = json.loads(raw)
+              if data.get("code", -1) != 0:
+                  return []
+              posts = []
+              for a in data.get("data", {}).get("list", [])[:5]:
+                  title = (a.get("title") or "Untitled").strip()
+                  link = normalize_link(a.get("url") or "")
+                  date_str = (a.get("publish_time") or "")[:10]
+                  try:
+                      ts = datetime.strptime(date_str, "%Y-%m-%d").timestamp()
+                  except Exception:
+                      ts = 0.0
+                  posts.append((ts, title, link, date_str))
+              posts.sort(key=lambda x: x[0], reverse=True)
+              return posts[:5]
+
+          posts = []
+          try:
+              posts = from_rss()
+              print(f"Fetched {len(posts)} posts from RSS")
+          except Exception as exc:
+              print(f"RSS fetch failed ({exc}), falling back to API")
+              try:
+                  posts = from_api()
+                  print(f"Fetched {len(posts)} posts from API")
+              except Exception as api_exc:
+                  print(f"API fetch failed ({api_exc})")
+
+          gh_out = os.environ.get("GITHUB_OUTPUT")
+          if posts:
+              lines = []
+              for _, title, link, date_str in posts:
+                  if link:
+                      lines.append(f"- [{title}]({link}) · {date_str}")
+                  else:
+                      lines.append(f"- {title} · {date_str}")
+              with open("/tmp/blog_list.md", "w", encoding="utf-8") as f:
+                  f.write("\n".join(lines) + "\n")
+              if gh_out:
+                  with open(gh_out, "a", encoding="utf-8") as f:
+                      f.write("skip=false\n")
+          else:
+              print("No articles found, skipping")
+              if gh_out:
+                  with open(gh_out, "a", encoding="utf-8") as f:
+                      f.write("skip=true\n")
+          PYEOF
 
       - name: Update README
         if: steps.fetch.outputs.skip == 'false'
         run: |
-          BLOG_LIST=$(cat /tmp/blog_list.md)
-
-          # Replace the section between markers
           python3 << 'PYEOF'
-          import os
-
-          with open('README.md', 'r') as f:
+          with open('README.md', 'r', encoding='utf-8') as f:
               content = f.read()
 
-          blog_list = open('/tmp/blog_list.md').read().strip()
+          blog_list = open('/tmp/blog_list.md', encoding='utf-8').read().strip()
 
-          # Find and replace between markers
           start_marker = '<!-- BLOG-POST-LIST:START -->'
           end_marker = '<!-- BLOG-POST-LIST:END -->'
 
@@ -114,7 +140,7 @@ jobs:
               before = content[:content.index(start_marker) + len(start_marker)]
               after = content[content.index(end_marker):]
               new_content = f'{before}\n{blog_list}\n{after}'
-              with open('README.md', 'w') as f:
+              with open('README.md', 'w', encoding='utf-8') as f:
                   f.write(new_content)
               print(f"Updated blog list with {blog_list.count(chr(10)) + 1} articles")
           else:
